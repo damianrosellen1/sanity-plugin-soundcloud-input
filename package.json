@@ -38,14 +38,10 @@
   },
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
+    "dist"
   ],
   "dependencies": {
     "@sanity/icons": "^5.4.1",
-    "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/studio-secrets": "^5.0.1",
     "@sanity/ui": "^4.4.16"
   },
@@ -80,7 +76,6 @@
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "bannedFiles": false,
       "oxfmt": false,
       "oxlint": false
     }
