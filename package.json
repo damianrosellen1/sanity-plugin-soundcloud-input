@@ -1,6 +1,6 @@
 {
-  "name": "sanity-plugin-soundcloud-input",
-  "version": "1.0.0",
+  "name": "@damianrosellen/sanity-plugin-soundcloud-input",
+  "version": "2.0.0",
   "description": "A plugin for using SoundCloud data in Sanity.",
   "keywords": [
     "sanity",
@@ -33,26 +33,20 @@
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "node -e \"if(!process.env.npm_config_user_agent?.startsWith('pnpm/'))throw new Error('Publish with pnpm publish, npm ignores publishConfig.exports')\" && pnpm run build",
     "watch": "pkg-utils watch --strict"
   },
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
+    "dist"
   ],
   "dependencies": {
-    "@sanity/browserslist-config": "^1.0.3",
-    "@sanity/icons": "^3.4.0",
-    "@sanity/incompatible-plugin": "^1.0.4",
+    "@sanity/icons": "^5.4.1",
     "@sanity/studio-secrets": "^5.0.1",
-    "@sanity/ui": "^2.8.23",
-    "browserslist": "extends @sanity/browserslist-config",
-    "yalc": "1.0.0-pre.53"
+    "@sanity/ui": "^4.4.16"
   },
   "devDependencies": {
+    "@sanity/browserslist-config": "^1.0.3",
     "@sanity/pkg-utils": "^14.3.5",
     "@sanity/plugin-kit": "^12.0.0",
     "@types/react": "^19.3.3",
@@ -76,17 +70,18 @@
     "react": "^19.2.2",
     "sanity": "^6.27.0 || ^7.0.0"
   },
+  "browserslist": "extends @sanity/browserslist-config",
   "engines": {
     "node": ">=22.12"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "bannedFiles": false,
       "oxfmt": false,
       "oxlint": false
     }
   },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": "./dist/index.js",
       "./package.json": "./package.json"

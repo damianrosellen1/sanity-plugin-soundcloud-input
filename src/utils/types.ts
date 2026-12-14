@@ -1,4 +1,4 @@
-import type { ObjectInputProps, ObjectSchemaType } from 'sanity'
+import type {ObjectInputProps, ObjectSchemaType} from 'sanity'
 
 export interface Config {
   clientId: string
@@ -8,6 +8,8 @@ export interface Config {
 }
 
 export interface Track {
+  _type: 'soundcloudTrack'
+  _key: string
   id: number
   created_at: string
   duration: number

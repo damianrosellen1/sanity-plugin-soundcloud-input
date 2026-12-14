@@ -1,7 +1,26 @@
-import React, {useState} from 'react'
-import {Card, Inline, Text, Button, Select, Stack, Spinner} from '@sanity/ui'
-import {CogIcon} from '@sanity/icons'
-import {useSecrets, SettingsView} from '@sanity/studio-secrets'
+import React, {useId, useState} from 'react'
+import {
+  Card,
+  Flex,
+  Inline,
+  Text,
+  Button,
+  Radio,
+  Select,
+  Stack,
+  Spinner,
+  TextInput,
+} from '@sanity/ui'
+import {CogIcon} from '@sanity/icons/Cog'
+import {SettingsView} from '@sanity/studio-secrets'
+
+type Mode = 'fetch' | 'resolve' | 'mix'
+
+const MODES: {value: Mode; title: string}[] = [
+  {value: 'fetch', title: 'Latest Uploads'},
+  {value: 'resolve', title: 'URL'},
+  {value: 'mix', title: 'Mixed'},
+]
 
 export interface Track {
   id: number
@@ -42,7 +61,9 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
   const [showSettings, setShowSettings] = useState(false)
 
   // available modes: fetch, resolve and mix
-  const [mode, setMode] = useState<'fetch' | 'resolve' | 'mix'>('fetch')
+  const [mode, setMode] = useState<Mode>('fetch')
+  // unique radio group name, so several SoundCloud fields in one document don't share a group
+  const modeGroupName = useId()
   const [isFetching, setIsFetching] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
 
@@ -339,47 +360,24 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
   }
 
   return (
-    <Stack space={4}>
+    <Stack gap={4}>
       {clientId && clientSecret && userId && (
         <>
-          <Stack space={2}>
-            <Text size={2} weight="semibold" style={{marginBottom: '6px'}}>
+          <Stack gap={3}>
+            <Text size={2} weight="semibold">
               Choose Track Source
             </Text>
-            {/* Studio's global CSS resets appearance and border on native inputs */}
-            <label style={{display: 'block', fontSize: '14px'}}>
-              <input
-                type="radio"
-                name="mode"
-                value="fetch"
-                checked={mode === 'fetch'}
-                onChange={() => setMode('fetch')}
-                style={{marginRight: '8px', appearance: 'auto'}}
-              />
-              Latest Uploads
-            </label>
-            <label style={{display: 'block', fontSize: '14px'}}>
-              <input
-                type="radio"
-                name="mode"
-                value="resolve"
-                checked={mode === 'resolve'}
-                onChange={() => setMode('resolve')}
-                style={{marginRight: '8px', appearance: 'auto'}}
-              />
-              URL
-            </label>
-            <label style={{display: 'block', fontSize: '14px'}}>
-              <input
-                type="radio"
-                name="mode"
-                value="mix"
-                checked={mode === 'mix'}
-                onChange={() => setMode('mix')}
-                style={{marginRight: '8px', appearance: 'auto'}}
-              />
-              Mixed
-            </label>
+            {MODES.map(({value, title}) => (
+              <Flex key={value} as="label" align="center" gap={2}>
+                <Radio
+                  name={modeGroupName}
+                  value={value}
+                  checked={mode === value}
+                  onChange={() => setMode(value)}
+                />
+                <Text size={1}>{title}</Text>
+              </Flex>
+            ))}
           </Stack>
 
           {/* fetch-mode UI */}
@@ -392,7 +390,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 tone="primary"
               />
               {tracks.length > 0 && (
-                <Stack space={3}>
+                <Stack gap={3}>
                   {selectedTrackIds.map((selectedId, index) => (
                     <Select
                       key={index}
@@ -437,27 +435,20 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
 
           {/* resolve-mode UI */}
           {mode === 'resolve' && (
-            <Stack space={3}>
+            <Stack gap={3}>
               <Text size={2} weight="semibold">
                 Enter URL
               </Text>
               {resolveQueries.map((query, index) => (
-                <input
+                <TextInput
                   key={index}
-                  type="text"
+                  type="url"
                   placeholder="https://soundcloud.com/…"
                   value={query}
                   onChange={(e) => {
                     const newQueries = [...resolveQueries]
-                    newQueries[index] = e.target.value
+                    newQueries[index] = e.currentTarget.value
                     setResolveQueries(newQueries)
-                  }}
-                  style={{
-                    padding: '8px',
-                    fontSize: '14px',
-                    width: '100%',
-                    marginBottom: '8px',
-                    border: 'revert',
                   }}
                 />
               ))}
@@ -478,12 +469,12 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
 
           {/* mix-mode UI */}
           {mode === 'mix' && (
-            <Stack space={3}>
+            <Stack gap={3}>
               <Text size={2} weight="semibold">
                 Mixed Collection
               </Text>
               {mixedTracks.length > 0 && (
-                <Stack space={1}>
+                <Stack gap={1}>
                   <Text size={1} weight="semibold" style={{marginBottom: '4px'}}>
                     Selected Tracks
                   </Text>
@@ -495,7 +486,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 </Stack>
               )}
               {showUploadSelect && (
-                <Stack space={2}>
+                <Stack gap={2}>
                   <Select
                     onChange={(e) =>
                       setSelectedUploadTrack(
@@ -523,13 +514,12 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 </Stack>
               )}
               {showUrlInput && (
-                <Stack space={2}>
-                  <input
-                    type="text"
+                <Stack gap={2}>
+                  <TextInput
+                    type="url"
                     placeholder="SoundCloud URL eingeben"
                     value={mixUrl}
-                    onChange={(e) => setMixUrl(e.target.value)}
-                    style={{padding: '8px', fontSize: '14px', width: '100%', border: 'revert'}}
+                    onChange={(e) => setMixUrl(e.currentTarget.value)}
                   />
                   <Button
                     text="Select Track"
@@ -539,7 +529,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                   />
                 </Stack>
               )}
-              <Inline space={2}>
+              <Inline gap={2}>
                 <Button
                   text="Add from latest Uploads"
                   onClick={handleAddFromUploads}
@@ -568,7 +558,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
       )}
       {/* Button to toggle SettingsView */}
       <Card padding={0} style={{textAlign: 'left'}}>
-        <Inline space={[3, 3, 4]}>
+        <Inline gap={[3, 3, 4]}>
           <Button
             text="API Settings"
             fontSize={[1, 1, 1]}
@@ -590,7 +580,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
       )}
 
       {(!clientId || !clientSecret || !userId) && (
-        <Inline space={[2]}>
+        <Inline gap={[2]}>
           <Text size={2}>Missing</Text>
           <Text size={2} style={{fontWeight: 'bold'}}>
             Client ID, Client Secret oder User ID

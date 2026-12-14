@@ -1,6 +1,8 @@
 # sanity-plugin-soundcloud-input
 
 > This is a **Sanity Studio v6 and v7** plugin for importing SoundCloud content to your sanity project.
+>
+> Version 2 requires Sanity Studio 6.27 or later. For Studio v3 to v5, use version 1 (`@damianrosellen/sanity-plugin-soundcloud-input@^1`).
 
 ## Features
 
@@ -30,7 +32,7 @@ Add it as a plugin in `sanity.config.ts` (or .js):
 
 ```ts
 import {defineConfig} from 'sanity'
-import {soundcloudInput} from 'sanity-plugin-soundcloud-input'
+import {soundcloudInput} from '@damianrosellen/sanity-plugin-soundcloud-input'
 
 export default defineConfig({
   //...
@@ -66,6 +68,8 @@ of objects:
 
 ```ts
 export interface Track {
+  _type: 'soundcloudTrack'
+  _key: string
   id: number
   created_at: string
   duration: number
@@ -93,20 +97,25 @@ export interface Track {
 }
 ```
 
+Each track also keeps the other fields the SoundCloud API returns; the schema only declares the ones above.
+
 You can use `stream_url` for the [SoundCloud Widget API](https://developers.soundcloud.com/docs/api/html5-widget).
+
+### Upgrading from v1
+
+v1 saved tracks without `_key` and `_type`. Existing documents keep working in your frontend, since the track fields are unchanged. Tracks selected with v2 get both. To add them to old documents, reset the field and select the tracks again.
 
 If you want to use the track artwork in your frontend, you canreplace the end of the image-link with your desired resolution up to 500 pixels, for example 200x200 pixels:
 
 ```html
-  <img :src="`${track.artwork_url.replace('-large', '-t200x200')}`" alt="Artwork"/>
+<img :src="`${track.artwork_url.replace('-large', '-t200x200')}`" alt="Artwork" />
 ```
 
 Or use the original file:
 
 ```html
-  <img :src="`${track.artwork_url.replace('-large', '-original')}`" alt="Artwork"/>
+<img :src="`${track.artwork_url.replace('-large', '-original')}`" alt="Artwork" />
 ```
-
 
 ## License
 
@@ -119,3 +128,12 @@ with default configuration for build & watch scripts.
 
 See [Testing a plugin in Sanity Studio](https://github.com/sanity-io/plugin-kit#testing-a-plugin-in-sanity-studio)
 on how to run this plugin with hotreload in the studio.
+
+## Release
+
+The [release workflow](.github/workflows/release.yml) publishes to npm with trusted publishing, so the repo holds no npm token.
+
+1. Set `version` in `package.json` and merge to `main`.
+2. Publish a GitHub release whose tag is `v` plus that version, e.g. `v2.0.0`. The workflow fails if the two differ.
+
+Publishing locally needs `pnpm publish`. `npm publish` stops with an error, because npm ignores `publishConfig.exports`.
