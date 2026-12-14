@@ -44,10 +44,10 @@
     "v2-incompatible.js"
   ],
   "dependencies": {
-    "@sanity/icons": "^3.4.0",
+    "@sanity/icons": "^5.4.1",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/studio-secrets": "^5.0.1",
-    "@sanity/ui": "^2.8.23"
+    "@sanity/ui": "^4.4.16"
   },
   "devDependencies": {
     "@sanity/browserslist-config": "^1.0.3",

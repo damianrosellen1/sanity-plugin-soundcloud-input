@@ -3,7 +3,7 @@
 import React, {useEffect, useState} from 'react'
 import {Card, Inline, Button, Text, TextInput, Stack, Box} from '@sanity/ui'
 import DataFetcher from './DataFetcher'
-import {TrashIcon} from '@sanity/icons'
+import {TrashIcon} from '@sanity/icons/Trash'
 import {unset, set} from 'sanity'
 import {useSecrets, SettingsView} from '@sanity/studio-secrets'
 
@@ -45,7 +45,7 @@ const TrackItem = ({track}: {track: any}) => {
         </Box>
       )}
 
-      <Stack space={2} marginBottom={3}>
+      <Stack gap={2} marginBottom={3}>
         <Text size={1} weight="semibold">
           Title
         </Text>
@@ -60,73 +60,73 @@ const TrackItem = ({track}: {track: any}) => {
 
       {showDetails && (
         <Box marginTop={3}>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Track ID
             </Text>
             <TextInput readOnly value={track.id?.toString() || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Created At
             </Text>
             <TextInput readOnly value={track.created_at || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Duration
             </Text>
             <TextInput readOnly value={track.duration?.toString() || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Tag List
             </Text>
             <TextInput readOnly value={track.tag_list || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Streamable
             </Text>
             <TextInput readOnly value={track.streamable?.toString() || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Genre
             </Text>
             <TextInput readOnly value={track.genre || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Description
             </Text>
             <TextInput readOnly value={track.description || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               License
             </Text>
             <TextInput readOnly value={track.license || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               URI
             </Text>
             <TextInput readOnly value={track.uri || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Stream URL
             </Text>
             <TextInput readOnly value={track.stream_url || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Playback Count
             </Text>
             <TextInput readOnly value={track.playback_count?.toString() || ''} />
           </Stack>
-          <Stack space={1} marginBottom={3}>
+          <Stack gap={1} marginBottom={3}>
             <Text size={1} marginBottom={1} weight="semibold">
               Favoritings Count
             </Text>
@@ -191,13 +191,13 @@ export const SoundCloudInputField: React.FC<InputProps> = ({config, onChange, va
 
   return (
     <Card padding={4}>
-      <Stack space={4}>
+      <Stack gap={4}>
         {value.tracks && value.tracks.length > 0 ? (
           value.tracks.map((track, index) => <TrackItem key={track.id || index} track={track} />)
         ) : (
           <Text>No tracks available.</Text>
         )}
-        <Inline space={[2]}>
+        <Inline gap={[2]}>
           <Button
             text="Reset"
             icon={TrashIcon}
