@@ -6,6 +6,7 @@ import DataFetcher from './DataFetcher'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {unset, set} from 'sanity'
 import {useSecrets, SettingsView} from '@sanity/studio-secrets'
+import {SOUNDCLOUD_TRACK_TYPE} from '../schema'
 
 // Namespace and configuration for API secrets
 const namespace = 'soundcloud'
@@ -172,7 +173,17 @@ export const SoundCloudInputField: React.FC<InputProps> = ({config, onChange, va
   }
 
   const setTrackData = (data) => {
-    onChange(data ? set(data) : unset())
+    if (!data) {
+      onChange(unset())
+      return
+    }
+    // Array items need `_key` (and `_type` for the `soundcloudTrack` member type)
+    const tracks = data.tracks.map((track) => ({
+      ...track,
+      _type: SOUNDCLOUD_TRACK_TYPE,
+      _key: crypto.randomUUID().replaceAll('-', '').slice(0, 12),
+    }))
+    onChange(set({...data, tracks}))
   }
 
   if (!value) {

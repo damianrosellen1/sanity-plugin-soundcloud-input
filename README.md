@@ -66,6 +66,8 @@ of objects:
 
 ```ts
 export interface Track {
+  _type: 'soundcloudTrack'
+  _key: string
   id: number
   created_at: string
   duration: number
@@ -93,7 +95,13 @@ export interface Track {
 }
 ```
 
+Each track also keeps the other fields the SoundCloud API returns; the schema only declares the ones above.
+
 You can use `stream_url` for the [SoundCloud Widget API](https://developers.soundcloud.com/docs/api/html5-widget).
+
+### Upgrading from v1
+
+v1 saved tracks without `_key` and `_type`. Existing documents keep working in your frontend, since the track fields are unchanged. Tracks selected with v2 get both. To add them to old documents, reset the field and select the tracks again.
 
 If you want to use the track artwork in your frontend, you canreplace the end of the image-link with your desired resolution up to 500 pixels, for example 200x200 pixels:
 
