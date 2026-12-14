@@ -19,7 +19,7 @@ const pluginConfigKeys = [
 interface Config {
   clientId: string
   clientSecret: string
-  userId: string,
+  userId: string
   websiteURI: string
 }
 
@@ -31,7 +31,7 @@ interface InputProps {
 
 const TrackItem = ({track}: {track: any}) => {
   const [showDetails, setShowDetails] = useState(false)
-  const toggleDetails = () => setShowDetails(prev => !prev)
+  const toggleDetails = () => setShowDetails((prev) => !prev)
 
   return (
     <Box padding={3} border style={{borderRadius: '4px', marginBottom: '1rem'}}>
@@ -52,56 +52,84 @@ const TrackItem = ({track}: {track: any}) => {
         <TextInput readOnly value={track.title || ''} />
       </Stack>
 
-      <Button text={showDetails ? 'Hide Details' : 'Show Details'} onClick={toggleDetails} tone="primary" />
+      <Button
+        text={showDetails ? 'Hide Details' : 'Show Details'}
+        onClick={toggleDetails}
+        tone="primary"
+      />
 
       {showDetails && (
         <Box marginTop={3}>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Track ID</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Track ID
+            </Text>
             <TextInput readOnly value={track.id?.toString() || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Created At</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Created At
+            </Text>
             <TextInput readOnly value={track.created_at || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Duration</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Duration
+            </Text>
             <TextInput readOnly value={track.duration?.toString() || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Tag List</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Tag List
+            </Text>
             <TextInput readOnly value={track.tag_list || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Streamable</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Streamable
+            </Text>
             <TextInput readOnly value={track.streamable?.toString() || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Genre</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Genre
+            </Text>
             <TextInput readOnly value={track.genre || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Description</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Description
+            </Text>
             <TextInput readOnly value={track.description || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">License</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              License
+            </Text>
             <TextInput readOnly value={track.license || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">URI</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              URI
+            </Text>
             <TextInput readOnly value={track.uri || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Stream URL</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Stream URL
+            </Text>
             <TextInput readOnly value={track.stream_url || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Playback Count</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Playback Count
+            </Text>
             <TextInput readOnly value={track.playback_count?.toString() || ''} />
           </Stack>
           <Stack space={1} marginBottom={3}>
-            <Text size={1} marginBottom={1} weight="semibold">Favoritings Count</Text>
+            <Text size={1} marginBottom={1} weight="semibold">
+              Favoritings Count
+            </Text>
             <TextInput readOnly value={track.favoritings_count?.toString() || ''} />
           </Stack>
         </Box>
@@ -165,9 +193,7 @@ export const SoundCloudInputField: React.FC<InputProps> = ({config, onChange, va
     <Card padding={4}>
       <Stack space={4}>
         {value.tracks && value.tracks.length > 0 ? (
-          value.tracks.map((track, index) => (
-            <TrackItem key={track.id || index} track={track} />
-          ))
+          value.tracks.map((track, index) => <TrackItem key={track.id || index} track={track} />)
         ) : (
           <Text>No tracks available.</Text>
         )}

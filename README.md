@@ -98,15 +98,14 @@ You can use `stream_url` for the [SoundCloud Widget API](https://developers.soun
 If you want to use the track artwork in your frontend, you canreplace the end of the image-link with your desired resolution up to 500 pixels, for example 200x200 pixels:
 
 ```html
-  <img :src="`${track.artwork_url.replace('-large', '-t200x200')}`" alt="Artwork"/>
+<img :src="`${track.artwork_url.replace('-large', '-t200x200')}`" alt="Artwork" />
 ```
 
 Or use the original file:
 
 ```html
-  <img :src="`${track.artwork_url.replace('-large', '-original')}`" alt="Artwork"/>
+<img :src="`${track.artwork_url.replace('-large', '-original')}`" alt="Artwork" />
 ```
-
 
 ## License
 

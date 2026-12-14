@@ -1,4 +1,4 @@
-import type { ObjectInputProps, ObjectSchemaType } from 'sanity'
+import type {ObjectInputProps, ObjectSchemaType} from 'sanity'
 
 export interface Config {
   clientId: string
