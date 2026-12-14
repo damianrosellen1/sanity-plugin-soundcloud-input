@@ -6,7 +6,6 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "strict": true,
-    "jsx": "react"
+    "strict": true
   }
 }
