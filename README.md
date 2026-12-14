@@ -1,6 +1,8 @@
 # sanity-plugin-soundcloud-input
 
 > This is a **Sanity Studio v6 and v7** plugin for importing SoundCloud content to your sanity project.
+>
+> Version 2 requires Sanity Studio 6.27 or later. For Studio v3 to v5, use version 1 (`@damianrosellen/sanity-plugin-soundcloud-input@^1`).
 
 ## Features
 
@@ -30,7 +32,7 @@ Add it as a plugin in `sanity.config.ts` (or .js):
 
 ```ts
 import {defineConfig} from 'sanity'
-import {soundcloudInput} from 'sanity-plugin-soundcloud-input'
+import {soundcloudInput} from '@damianrosellen/sanity-plugin-soundcloud-input'
 
 export default defineConfig({
   //...

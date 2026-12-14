@@ -1,6 +1,6 @@
 {
-  "name": "sanity-plugin-soundcloud-input",
-  "version": "1.0.0",
+  "name": "@damianrosellen/sanity-plugin-soundcloud-input",
+  "version": "2.0.0",
   "description": "A plugin for using SoundCloud data in Sanity.",
   "keywords": [
     "sanity",
@@ -33,7 +33,7 @@
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "node -e \"if(!process.env.npm_config_user_agent?.startsWith('pnpm/'))throw new Error('Publish with pnpm publish, npm ignores publishConfig.exports')\" && pnpm run build",
     "watch": "pkg-utils watch --strict"
   },
   "types": "./dist/index.d.ts",
@@ -81,6 +81,7 @@
     }
   },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": "./dist/index.js",
       "./package.json": "./package.json"
