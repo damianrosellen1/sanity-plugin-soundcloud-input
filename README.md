@@ -128,3 +128,12 @@ with default configuration for build & watch scripts.
 
 See [Testing a plugin in Sanity Studio](https://github.com/sanity-io/plugin-kit#testing-a-plugin-in-sanity-studio)
 on how to run this plugin with hotreload in the studio.
+
+## Release
+
+The [release workflow](.github/workflows/release.yml) publishes to npm with trusted publishing, so the repo holds no npm token.
+
+1. Set `version` in `package.json` and merge to `main`.
+2. Publish a GitHub release whose tag is `v` plus that version, e.g. `v2.0.0`. The workflow fails if the two differ.
+
+Publishing locally needs `pnpm publish`. `npm publish` stops with an error, because npm ignores `publishConfig.exports`.
