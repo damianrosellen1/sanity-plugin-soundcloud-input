@@ -19,11 +19,10 @@
   "license": "MIT",
   "author": "Damian Rosellen <hi@damianrosellen.de>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
@@ -37,7 +36,6 @@
     "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -49,15 +47,15 @@
     "@sanity/browserslist-config": "^1.0.3",
     "@sanity/icons": "^3.4.0",
     "@sanity/incompatible-plugin": "^1.0.4",
-    "@sanity/studio-secrets": "^3.0.1",
+    "@sanity/studio-secrets": "^5.0.1",
     "@sanity/ui": "^2.8.23",
     "browserslist": "extends @sanity/browserslist-config",
     "yalc": "1.0.0-pre.53"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^6.11.10",
-    "@sanity/plugin-kit": "^4.0.18",
-    "@types/react": "^18.3.12",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
+    "@types/react": "^19.3.3",
     "@typescript-eslint/eslint-plugin": "^8.14.0",
     "@typescript-eslint/parser": "^8.14.0",
     "eslint": "^8.57.1",
@@ -68,17 +66,30 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "prettier": "^3.3.3",
     "prettier-plugin-packagejson": "^2.5.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.64.0",
-    "styled-components": "^6.1.13",
-    "typescript": "^5.5.4"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }

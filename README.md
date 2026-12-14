@@ -1,6 +1,6 @@
 # sanity-plugin-soundcloud-input
 
-> This is a **Sanity Studio v3** plugin for importing SoundCloud content to your sanity project.
+> This is a **Sanity Studio v6 and v7** plugin for importing SoundCloud content to your sanity project.
 
 ## Features
 

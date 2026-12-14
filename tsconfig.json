@@ -2,7 +2,6 @@
   "extends": "./tsconfig.settings",
   "include": ["./src", "./package.config.ts"],
   "compilerOptions": {
-    "moduleResolution": "node",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,

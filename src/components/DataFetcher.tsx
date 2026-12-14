@@ -346,6 +346,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
             <Text size={2} weight="semibold" style={{marginBottom: '6px'}}>
               Choose Track Source
             </Text>
+            {/* Studio's global CSS resets appearance and border on native inputs */}
             <label style={{display: 'block', fontSize: '14px'}}>
               <input
                 type="radio"
@@ -353,7 +354,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 value="fetch"
                 checked={mode === 'fetch'}
                 onChange={() => setMode('fetch')}
-                style={{marginRight: '8px'}}
+                style={{marginRight: '8px', appearance: 'auto'}}
               />
               Latest Uploads
             </label>
@@ -364,7 +365,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 value="resolve"
                 checked={mode === 'resolve'}
                 onChange={() => setMode('resolve')}
-                style={{marginRight: '8px'}}
+                style={{marginRight: '8px', appearance: 'auto'}}
               />
               URL
             </label>
@@ -375,7 +376,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                 value="mix"
                 checked={mode === 'mix'}
                 onChange={() => setMode('mix')}
-                style={{marginRight: '8px'}}
+                style={{marginRight: '8px', appearance: 'auto'}}
               />
               Mixed
             </label>
@@ -451,7 +452,13 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                     newQueries[index] = e.target.value
                     setResolveQueries(newQueries)
                   }}
-                  style={{padding: '8px', fontSize: '14px', width: '100%', marginBottom: '8px'}}
+                  style={{
+                    padding: '8px',
+                    fontSize: '14px',
+                    width: '100%',
+                    marginBottom: '8px',
+                    border: 'revert',
+                  }}
                 />
               ))}
               <Button
@@ -522,7 +529,7 @@ const DataFetcher: React.FC<DataFetcherProps> = ({
                     placeholder="SoundCloud URL eingeben"
                     value={mixUrl}
                     onChange={(e) => setMixUrl(e.target.value)}
-                    style={{padding: '8px', fontSize: '14px', width: '100%'}}
+                    style={{padding: '8px', fontSize: '14px', width: '100%', border: 'revert'}}
                   />
                   <Button
                     text="Select Track"
