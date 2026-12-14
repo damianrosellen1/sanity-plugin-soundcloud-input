@@ -44,15 +44,13 @@
     "v2-incompatible.js"
   ],
   "dependencies": {
-    "@sanity/browserslist-config": "^1.0.3",
     "@sanity/icons": "^3.4.0",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/studio-secrets": "^5.0.1",
-    "@sanity/ui": "^2.8.23",
-    "browserslist": "extends @sanity/browserslist-config",
-    "yalc": "1.0.0-pre.53"
+    "@sanity/ui": "^2.8.23"
   },
   "devDependencies": {
+    "@sanity/browserslist-config": "^1.0.3",
     "@sanity/pkg-utils": "^14.3.5",
     "@sanity/plugin-kit": "^12.0.0",
     "@types/react": "^19.3.3",
@@ -76,6 +74,7 @@
     "react": "^19.2.2",
     "sanity": "^6.27.0 || ^7.0.0"
   },
+  "browserslist": "extends @sanity/browserslist-config",
   "engines": {
     "node": ">=22.12"
   },
